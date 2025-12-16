@@ -1,0 +1,11 @@
+diff -uNr project_a/file.c project_b/file.c
+--- project_a/file.c	2025-12-12 17:55:21.685381103 +0900
++++ project_b/file.c	2025-12-12 17:55:33.649381025 +0900
+@@ -1,6 +1,7 @@
+ #include <stdio.h>
+ 
+ int main() {
++    printf("--- NEW CODE ---.\n");
+     printf("Original code line 1.\n");
+     return 0;
+ }
