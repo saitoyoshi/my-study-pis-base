@@ -32,10 +32,10 @@ int main(int argc, char **argv)
 	i = 0;
 	while (argv[1][i])
 	{
-		if (t[(unsigned int)argv[1][i]] == 1)
+		if (t[(unsigned char)argv[1][i]] == 1)
 		{
 			write(1, &argv[1][i], 1);
-			t[(unsigned int)argv[1][i]] = 2;
+			t[(unsigned char)argv[1][i]] = 2;
 		}
 		i++;
 	}
