@@ -33,5 +33,4 @@ int main(int argc, char **argv)
 		last_idx--;
 	}
 	ft_putchar('\n');
-
 }

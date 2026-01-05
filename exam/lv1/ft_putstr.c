@@ -15,5 +15,4 @@ void ft_putstr(char *str)
 		ft_putchar(str[i]);
 		i++;
 	}
-
 }
