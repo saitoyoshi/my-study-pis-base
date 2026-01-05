@@ -1,7 +1,7 @@
 int ft_isspace(char c)
 {
-	if (c == ' ' || c == '\f' || c == '\v' ||
-	c == '\n' || c == '\t' || c == '\r')
+	if (c == ' ' || c == '\f' || c == '\v' || c == '\n'
+		|| c == '\t' || c == '\r')
 	{
 		return 1;
 	}
@@ -28,7 +28,7 @@ int	ft_atoi(const char *str)
 		i++;
 	while ('0' <= str[i] && str[i] <= '9')
 	{
-		r =  10 * r + (str[i] - '0');
+		r = 10 * r + (str[i] - '0');
 		i++;
 	}
 	return r * sign;
