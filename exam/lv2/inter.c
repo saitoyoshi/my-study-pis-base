@@ -1,32 +1,13 @@
 #include <unistd.h>
 
-void ft_putchar(char c)
-{
-	write(1, &c, 1);
-}
-
-int in(char c, char *s)
+void fill(char *s, int *a, int n)
 {
 	int i;
 
 	i = 0;
-	while (s[i])
+	while (s[i] && i < n)
 	{
-		if (c == s[i])
-			return 1;
-		i++;
-	}
-	return 0;
-}
-
-void mk(int *a, int n)
-{
-	int i;
-
-	i = 0;
-	while (i < n)
-	{
-		a[i] = 0;
+		a[(unsigned int)s[i]] = 1;
 		i++;
 	}
 }
@@ -34,27 +15,24 @@ void mk(int *a, int n)
 int main(int argc, char **argv)
 {
 	int i;
-	int c[128];
+	int t[256];
 
 	if (argc != 3)
 	{
-		ft_putchar('\n');
+		write(1, "\n", 1);
 		return 0;
 	}
+	fill(argv[2], t, 256);
 	i = 0;
-	mk(c, 128);
 	while (argv[1][i])
 	{
-		if (in(argv[1][i], argv[2]))
+		if (t[(unsigned int)argv[1][i]] == 1)
 		{
-			if (c[(int)argv[1][i]] == 0)
-			{
-				ft_putchar(argv[1][i]);
-				c[(int)argv[1][i]] = 1;
-			}
+			write(1, &argv[1][i], 1);
+			t[(unsigned int)argv[1][i]] = 2;
 		}
 		i++;
 	}
-	ft_putchar('\n');
+	write(1, "\n", 1);
 	return 0;
 }
