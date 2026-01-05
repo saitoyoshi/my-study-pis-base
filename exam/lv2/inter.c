@@ -1,13 +1,19 @@
 #include <unistd.h>
 
-void fill(char *s, int *a, int n)
+void init_table(char *s, int *table)
 {
 	int i;
 
 	i = 0;
-	while (s[i] && i < n)
+	while (i < 256)
 	{
-		a[(unsigned int)s[i]] = 1;
+		table[i] = 0;
+		i++;
+	}
+	i = 0;
+	while (s[i])
+	{
+		table[(unsigned char)s[i]] = 1;
 		i++;
 	}
 }
@@ -22,7 +28,7 @@ int main(int argc, char **argv)
 		write(1, "\n", 1);
 		return 0;
 	}
-	fill(argv[2], t, 256);
+	init_table(argv[2], t);
 	i = 0;
 	while (argv[1][i])
 	{
