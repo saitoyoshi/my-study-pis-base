@@ -11,14 +11,16 @@ void rush(int x, int y)
 		j = 0;
 		while (j < x)
 		{
-			if ((i == 0 && j == 0) || (i == y - 1 && j == x - 1 && x != 1 && y != 1))
+			if ((i == 0 && j == 0) || (i == y - 1 && j == x - 1 && y != 1
+					&& x != 1))
 				ft_putchar('/');
-			else if ((i != 0 && i != y - 1 && (j == 0 || j == x - 1))
-				 || (i == 0 && j != 0 && j != x - 1) || (i == y - 1 && j != 0 && j != x -1))
-				ft_putchar('*');
-			else if ((i == 0 && j == x - 1) || (i == y - 1 && j == 0) || (i == y - 1 && j == 0))
+			else if ((i == 0 && j == x - 1) || (i == y - 1 && j == 0))
 				ft_putchar('\\');
-			else if (j != 0 && j != x - 1 && i != 0 && i != y - 1)
+			else if ((i == 0 && j != 0 && j != x - 1)
+				|| (i == y - 1 && j != 0 && j != x - 1)
+				|| (j == 0 || j == x - 1))
+				ft_putchar('*');
+			else
 				ft_putchar(' ');
 			j++;
 		}
