@@ -19,7 +19,8 @@ char *ft_strdup(char *src)
 
 	p = malloc(ft_strlen(src));
 	i = 0;
-	if (p == NULL) return NULL;
+	if (p == NULL)
+		return NULL;
 	while (src[i])
 	{
 		p[i] = src[i];
