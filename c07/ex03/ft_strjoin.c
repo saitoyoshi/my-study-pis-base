@@ -61,7 +61,7 @@ char *ft_strjoin(int size, char **strs, char *sep)
 		return ret_nullstr();
 	len = ret_arr_string_len(size, strs);
 	i = 0;
-	p = malloc(sizeof(char) * (len + (size - 1) * ft_strlen(sep)));
+	p = malloc(sizeof(char) * (len + (size - 1) * ft_strlen(sep)) + 1);
 	if (p == NULL)
 		return NULL;
 	h = p;
