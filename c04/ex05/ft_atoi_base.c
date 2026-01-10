@@ -67,9 +67,7 @@ int ft_atoi_base(char *str, char *base)
 	if (check_base(base) != 1)
 		return 0;
 	i = 0;
-	while (ft_is_space(str[i]))
-		i++;
-	while (str[i] == '-' || str[i] == '+')
+	while (ft_is_space(str[i]) || str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
 			sign = -sign;
