@@ -19,15 +19,10 @@ char *rev(char *s)
 {
 	int len;
 	int i;
-	int cnt_max;
 
-	len = ft_strlen(s);
-	if (len % 2 == 0)
-		cnt_max = len / 2 - 1;
-	else
-		cnt_max = len / 2;
 	i = 0;
-	while (i <= cnt_max)
+	len = ft_strlen(s);
+	while (i < len / 2)
 	{
 		swap(&s[i], &s[len - i - 1]);
 		i++;
@@ -105,4 +100,5 @@ char *ft_convert_base(char *nbr, char *base_from, char *base_to)
 		return ft_itoi_base(num1, base_to);
 	r = ft_itoi_base(-num1, base_to);
 	return join_minus(r);
+	free(r);
 }
