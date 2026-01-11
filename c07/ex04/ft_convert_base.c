@@ -14,6 +14,7 @@ void swap(char *a, char *b)
 	*a = *b;
 	*b = t;
 }
+
 void rev(char *s)
 {
 	int len;
@@ -53,6 +54,7 @@ char *join_minus(char *s)
 	*p = '\0';
 	return t;
 }
+
 char *ft_itoi_base(long num, char *base_to)
 {
 	int mod;
@@ -103,6 +105,6 @@ char *ft_convert_base(char *nbr, char *base_from, char *base_to)
 	}
 	if (num1 > 0)
 		return ft_itoi_base(num1, base_to);
-	r = ft_itoi_base(- num1, base_to);
+	r = ft_itoi_base(-num1, base_to);
 	return join_minus(r);
 }
