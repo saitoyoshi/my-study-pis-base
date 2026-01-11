@@ -34,11 +34,11 @@ char *join_minus(char *s)
 {
 	int len;
 	char *p;
-	char *t;
+	char *head;
 
 	len = ft_strlen(s);
 	p = (char *)malloc(sizeof(char) * len + 1 + 1);
-	t = p;
+	head = p;
 	*p = '-';
 	p++;
 	while (*s)
@@ -48,7 +48,7 @@ char *join_minus(char *s)
 		s++;
 	}
 	*p = '\0';
-	return t;
+	return head;
 }
 
 char *ft_itoi_base(long num, char *base_to)
@@ -82,23 +82,25 @@ char *ft_itoi_base(long num, char *base_to)
 
 char *ft_convert_base(char *nbr, char *base_from, char *base_to)
 {
-	long num1;
+	long num;
 	char *t;
 	char *r;
+	char *r2;
 
 	if (check_base(base_from) != 1 || check_base(base_to) != 1)
 		return NULL;
-	num1 = ft_atoi_base(nbr, base_from);
-	if (num1 == 0)
+	num = ft_atoi_base(nbr, base_from);
+	if (num == 0)
 	{
 		t = (char *)malloc(sizeof(char) + 1);
 		*t = '0';
 		*(t + 1) = '\0';
 		return t;
 	}
-	if (num1 > 0)
-		return ft_itoi_base(num1, base_to);
-	r = ft_itoi_base(-num1, base_to);
-	return join_minus(r);
+	if (num > 0)
+		return ft_itoi_base(num, base_to);
+	r = ft_itoi_base(-num, base_to);
+	r2 = join_minus(r);
 	free(r);
+	return r2;
 }
