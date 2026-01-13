@@ -1,9 +1,5 @@
 #include <stdlib.h>
-
-int ft_strlen(char *s);
-char *ft_strcpy(char *d, char *s);
-int in(char c, char *s);
-int no_sets(char *s, char *set);
+#include "ft_split.h"
 
 char **ft_split(char *s, char *set)
 {
