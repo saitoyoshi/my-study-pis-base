@@ -73,11 +73,6 @@ int no_sets(char *s, char *set)
 		}
 		i++;
 	}
-	// for (int i = 0; i < len ; i++) {
-	// 	if (in(set[i], s)) {
-	// 		return 0;
-	// 	}
-	// }
 	return 1;
 }
 
