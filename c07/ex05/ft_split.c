@@ -26,6 +26,20 @@ char *ft_strcpy(char *d, char *s)
 	return d;
 }
 
+int ft_strcmp(char *s1, char *s2)
+{
+	int i;
+
+	i = 0;
+	while (s1[i])
+	{
+		if (s1[i] != s2[i])
+			return (unsigned int) (s1 - s2);
+		i++;
+	}
+	return (unsigned int) (s1 - s2);
+}
+
 int in(char c, char *s) {
 	for (int i = 0; i < ft_strlen(s); i++) {
 		if (c == s[i]) {
