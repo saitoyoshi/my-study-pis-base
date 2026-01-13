@@ -98,12 +98,14 @@ char **ft_split(char *s, char *set)
 		char *p = malloc(sizeof(char) * i + 1);
 		char *h = p;
 		j = k;
-		for (int j = k; j < i; j++) {
+		while (j < i)
+		{
 			if (!in(s[j], set)) {
 				*p = s[j];
 				p++;
 			}
-		 }
+			j++;
+		}
 		*p = '\0';
 		if (ft_strlen(h) != 0)
 		{
