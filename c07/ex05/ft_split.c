@@ -69,6 +69,7 @@ char **ft_split(char *s, char *set)
 	int k;
 	int i;
 	int j;
+	int len;
 
 	i = 0;
 	while (i < 30)
@@ -77,9 +78,7 @@ char **ft_split(char *s, char *set)
 		i++;
 	}
 	if (s[0] == '\0')
-	{
 		return t;
-	}
 	if (no_sets(s, set))
 	{
 		char **x = malloc(sizeof(char *) * 2);
@@ -89,7 +88,9 @@ char **ft_split(char *s, char *set)
 		return x;
 	}
 	k = 0;
-	for (int i = 0; i < ft_strlen(s) + 1; i++)
+	i = 0;
+	len = ft_strlen(s);
+	while (i < len + 1)
 	{
 		if (in(s[i], set) || (k != 0 && s[i] == '\0') )
 		{
@@ -110,6 +111,7 @@ char **ft_split(char *s, char *set)
 		}
 		k = i + 1;
 		}
+		i++;
 	}
 	return r;
 }
