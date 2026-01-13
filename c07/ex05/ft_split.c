@@ -26,20 +26,6 @@ char *ft_strcpy(char *d, char *s)
 	return d;
 }
 
-int ft_strcmp(char *s1, char *s2)
-{
-	int i;
-
-	i = 0;
-	while (s1[i])
-	{
-		if (s1[i] != s2[i])
-			return (unsigned int) (s1 - s2);
-		i++;
-	}
-	return (unsigned int) (s1 - s2);
-}
-
 int in(char c, char *s)
 {
 	int i;
@@ -84,7 +70,7 @@ char **ft_split(char *s, char *set)
 	{
 		t[i] = NULL;
 	}
-	if (strcmp(s, "") == 0)
+	if (s[0] == '\0')
 	{
 		return t;
 	}
