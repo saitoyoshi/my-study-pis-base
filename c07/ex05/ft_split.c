@@ -2,8 +2,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+int ft_strlen(char *s)
+{
+	int len;
+
+	len = 0;
+	while (s[len])
+		len++;
+	return len;
+}
 int in(char c, char *s) {
-	for (int i = 0; i < strlen(s); i++) {
+	for (int i = 0; i < ft_strlen(s); i++) {
 		if (c == s[i]) {
 			return 1;
 		}
@@ -12,7 +21,7 @@ int in(char c, char *s) {
 }
 
 int no_sets(char *s, char *set) {
-	int len = strlen(set);
+	int len = ft_strlen(set);
 	for (int i = 0; i < len ; i++) {
 		if (in(set[i], s)) {
 			return 0;
@@ -31,13 +40,13 @@ char **ft_split(char *s, char *set) {
 	}
 	if (no_sets(s, set)) {
 		char **x = malloc(sizeof(char *) * 2);
-		x[0] = malloc(sizeof(char) * strlen(s) + 1);
+		x[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
 		strcpy(x[0], s);
 		x[1] = NULL;
 		return x;
 	}
 	int k = 0;
-	for (int i = 0; i < strlen(s) + 1; i++) {
+	for (int i = 0; i < ft_strlen(s) + 1; i++) {
 		if (in(s[i], set) || (k != 0 && s[i] == '\0') ) {
 		 char *p =	malloc(sizeof(char) * i + 1);
 		 char *h = p;
@@ -48,13 +57,11 @@ char **ft_split(char *s, char *set) {
 			}
 		 }
 		 *p = '\0';
-		 if (strlen(h) != 0) {
+		 if (ft_strlen(h) != 0) {
 			 *t = h;
 			 t++;
 		 }
 		 k = i+1;
-		} else {
-			;
 		}
 	}
 	return r;
