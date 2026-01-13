@@ -11,6 +11,20 @@ int ft_strlen(char *s)
 		len++;
 	return len;
 }
+
+char *ft_strcpy(char *d, char *s)
+{
+	int i;
+
+	i = 0;
+	while (s[i])
+	{
+		d[i] = s[i];
+		i++;
+	}
+	return d;
+}
+
 int in(char c, char *s) {
 	for (int i = 0; i < ft_strlen(s); i++) {
 		if (c == s[i]) {
@@ -41,7 +55,7 @@ char **ft_split(char *s, char *set) {
 	if (no_sets(s, set)) {
 		char **x = malloc(sizeof(char *) * 2);
 		x[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
-		strcpy(x[0], s);
+		ft_strcpy(x[0], s);
 		x[1] = NULL;
 		return x;
 	}
