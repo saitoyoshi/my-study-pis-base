@@ -60,7 +60,11 @@ int in(char c, char *s)
 
 int no_sets(char *s, char *set)
 {
-	int len = ft_strlen(set);
+	int i;
+	int len;
+
+	i = 0;
+	len = ft_strlen(set);
 	for (int i = 0; i < len ; i++) {
 		if (in(set[i], s)) {
 			return 0;
