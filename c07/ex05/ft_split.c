@@ -62,13 +62,15 @@ int no_sets(char *s, char *set)
 
 char **ft_split(char *s, char *set)
 {
-	char **t = malloc(sizeof(char *) * 30);
-	char **r = t;
+	char **t;
+	char **r;
 	int k;
 	int i;
 	int j;
 	int len;
 
+	t = malloc(sizeof(char *) * 30);
+	r = t;
 	i = 0;
 	while (i < 30)
 	{
