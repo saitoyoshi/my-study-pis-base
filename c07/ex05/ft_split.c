@@ -1,6 +1,4 @@
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 int ft_strlen(char *s)
 {
@@ -92,13 +90,13 @@ char **ft_split(char *s, char *set)
 	len = ft_strlen(s);
 	while (i < len + 1)
 	{
-		if (in(s[i], set) || (k != 0 && s[i] == '\0') )
+		if (in(s[i], set) || (k != 0 && s[i] == '\0'))
 		{
-		char *p =	malloc(sizeof(char) * i + 1);
+		char *p = malloc(sizeof(char) * i + 1);
 		char *h = p;
 		j = k;
 		for (int j = k; j < i; j++) {
-			if (!in(s[j],set)) {
+			if (!in(s[j], set)) {
 				*p = s[j];
 				p++;
 			}
