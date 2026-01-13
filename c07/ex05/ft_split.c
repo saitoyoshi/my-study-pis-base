@@ -66,9 +66,15 @@ char **ft_split(char *s, char *set)
 {
 	char **t = malloc(sizeof(char *) * 30);
 	char **r = t;
-	for (int i = 0; i < 30; i++)
+	int k;
+	int i;
+	int j;
+
+	i = 0;
+	while (i < 30)
 	{
 		t[i] = NULL;
+		i++;
 	}
 	if (s[0] == '\0')
 	{
@@ -82,26 +88,27 @@ char **ft_split(char *s, char *set)
 		x[1] = NULL;
 		return x;
 	}
-	int k = 0;
+	k = 0;
 	for (int i = 0; i < ft_strlen(s) + 1; i++)
 	{
 		if (in(s[i], set) || (k != 0 && s[i] == '\0') )
 		{
-		 char *p =	malloc(sizeof(char) * i + 1);
-		 char *h = p;
-		 for (int j = k; j < i; j++) {
+		char *p =	malloc(sizeof(char) * i + 1);
+		char *h = p;
+		j = k;
+		for (int j = k; j < i; j++) {
 			if (!in(s[j],set)) {
 				*p = s[j];
 				p++;
 			}
 		 }
-		 *p = '\0';
-		 if (ft_strlen(h) != 0)
-		 {
-			 *t = h;
-			 t++;
-		 }
-		 k = i+1;
+		*p = '\0';
+		if (ft_strlen(h) != 0)
+		{
+			*t = h;
+			t++;
+		}
+		k = i + 1;
 		}
 	}
 	return r;
