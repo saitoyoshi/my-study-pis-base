@@ -102,11 +102,12 @@ char **ft_split(char *s, char *set)
 			j = k;
 			while (j < i)
 			{
-				if (!in(s[j], set)) {
-				*p = s[j];
-				p++;
-			}
-			j++;
+				if (!in(s[j], set))
+				{
+					*p = s[j];
+					p++;
+				}
+				j++;
 			}
 			*p = '\0';
 			if (ft_strlen(h) != 0)
