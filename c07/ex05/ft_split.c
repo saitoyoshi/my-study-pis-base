@@ -64,6 +64,7 @@ char **ft_split(char *s, char *set)
 {
 	char **t;
 	char **r;
+	char **x;
 	int k;
 	int i;
 	int j;
@@ -81,7 +82,7 @@ char **ft_split(char *s, char *set)
 		return t;
 	if (no_sets(s, set))
 	{
-		char **x = malloc(sizeof(char *) * 2);
+		x = malloc(sizeof(char *) * 2);
 		x[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
 		ft_strcpy(x[0], s);
 		x[1] = NULL;
