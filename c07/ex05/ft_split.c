@@ -40,16 +40,26 @@ int ft_strcmp(char *s1, char *s2)
 	return (unsigned int) (s1 - s2);
 }
 
-int in(char c, char *s) {
-	for (int i = 0; i < ft_strlen(s); i++) {
-		if (c == s[i]) {
+int in(char c, char *s)
+{
+	int i;
+	int len;
+
+	i = 0;
+	len = ft_strlen(s);
+	while (i < len)
+	{
+		if (c == s[i])
+		{
 			return 1;
 		}
+		i++;
 	}
 	return 0;
 }
 
-int no_sets(char *s, char *set) {
+int no_sets(char *s, char *set)
+{
 	int len = ft_strlen(set);
 	for (int i = 0; i < len ; i++) {
 		if (in(set[i], s)) {
@@ -58,16 +68,21 @@ int no_sets(char *s, char *set) {
 	}
 	return 1;
 }
-char **ft_split(char *s, char *set) {
+
+char **ft_split(char *s, char *set)
+{
 	char **t = malloc(sizeof(char *) * 30);
 	char **r = t;
-	for (int i = 0; i < 30; i++) {
+	for (int i = 0; i < 30; i++)
+	{
 		t[i] = NULL;
 	}
-	if (strcmp(s, "") == 0) {
+	if (strcmp(s, "") == 0)
+	{
 		return t;
 	}
-	if (no_sets(s, set)) {
+	if (no_sets(s, set))
+	{
 		char **x = malloc(sizeof(char *) * 2);
 		x[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
 		ft_strcpy(x[0], s);
@@ -75,8 +90,10 @@ char **ft_split(char *s, char *set) {
 		return x;
 	}
 	int k = 0;
-	for (int i = 0; i < ft_strlen(s) + 1; i++) {
-		if (in(s[i], set) || (k != 0 && s[i] == '\0') ) {
+	for (int i = 0; i < ft_strlen(s) + 1; i++)
+	{
+		if (in(s[i], set) || (k != 0 && s[i] == '\0') )
+		{
 		 char *p =	malloc(sizeof(char) * i + 1);
 		 char *h = p;
 		 for (int j = k; j < i; j++) {
@@ -86,7 +103,8 @@ char **ft_split(char *s, char *set) {
 			}
 		 }
 		 *p = '\0';
-		 if (ft_strlen(h) != 0) {
+		 if (ft_strlen(h) != 0)
+		 {
 			 *t = h;
 			 t++;
 		 }
