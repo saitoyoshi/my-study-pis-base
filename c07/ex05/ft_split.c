@@ -34,17 +34,6 @@ char **init_arr(char *s, char *set)
 	return r;
 }
 
-char **ret_nullptr(char *s)
-{
-	char **r;
-
-	r = malloc(sizeof(char *) * 2);
-	r[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
-	ft_strcpy(r[0], s);
-	r[1] = NULL;
-	return r;
-}
-
 char **ft_split(char *s, char *set)
 {
 	char **t;
@@ -55,7 +44,6 @@ char **ft_split(char *s, char *set)
 	int len;
 	char *p;
 	char *h;
-	int wcount;
 
 	t = init_arr(s, set);
 	r = t;
@@ -63,7 +51,11 @@ char **ft_split(char *s, char *set)
 	if (s[0] == '\0')
 		return t;
 	if (no_sets(s, set))
-		return ret_nullptr(s);
+	{
+		t[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
+		ft_strcpy(t[0], s);
+		return t;
+	}
 	k = 0;
 	i = 0;
 	len = ft_strlen(s);
