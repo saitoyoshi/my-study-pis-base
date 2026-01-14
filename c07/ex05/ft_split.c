@@ -71,7 +71,7 @@ char **ft_split(char *s, char *set)
 	{
 		if (in(s[i], set) || (k != 0 && s[i] == '\0'))
 		{
-			p = malloc(sizeof(char) * i + 1);
+			p = malloc(sizeof(char) * (i - k + 1));
 			h = p;
 			j = k;
 			while (j < i)
