@@ -80,7 +80,7 @@ char **ft_split(char *s, char *set)
 	len = ft_strlen(s);
 	while (i < len + 1)
 	{
-		if (in(s[i], set) || (k != 0 && s[i] == '\0'))
+		if (in(s[i], set) || (s[i] == '\0'))
 		{
 			h = extract_word(s, k, i, set);
 			if (ft_strlen(h) != 0)
