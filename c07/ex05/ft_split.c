@@ -33,6 +33,7 @@ char **init_arr(char *s, char *set)
 	}
 	return r;
 }
+
 char *extract_word(char *s, int k, int i, char *set)
 {
 	char *h;
@@ -52,38 +53,32 @@ char *extract_word(char *s, int k, int i, char *set)
 		j++;
 	}
 	*p = '\0';
+	if (ft_strlen(h) == 0)
+	{
+		free(h);
+		return NULL;
+	}
 	return h;
 }
+
 char **ft_split(char *s, char *set)
 {
 	char **t;
 	char **r;
 	int k;
 	int i;
-	int len;
-	char *p;
 	char *h;
 
 	t = init_arr(s, set);
 	r = t;
-	i = 0;
-	if (s[0] == '\0')
-		return t;
-	if (no_sets(s, set))
-	{
-		t[0] = malloc(sizeof(char) * ft_strlen(s) + 1);
-		ft_strcpy(t[0], s);
-		return t;
-	}
 	k = 0;
 	i = 0;
-	len = ft_strlen(s);
-	while (i < len + 1)
+	while (i < ft_strlen(s) + 1)
 	{
 		if (in(s[i], set) || (s[i] == '\0'))
 		{
 			h = extract_word(s, k, i, set);
-			if (ft_strlen(h) != 0)
+			if (h != NULL)
 			{
 				*t = h;
 				t++;
