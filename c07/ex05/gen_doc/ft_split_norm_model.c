@@ -1,91 +1,97 @@
 #include <stdlib.h>
 #include "ft_split.h"
 
-int count_words(char *s, char *set)
+int	count_words(char *str, char *charset)
 {
-	int i;
-	int cnt;
+	int	i;
+	int	count;
 
-	cnt = 1;
+	count = 1;
 	i = 0;
-	while (s[i])
+	while (str[i])
 	{
-		if ((i == 0 || in(s[i - 1], set)) && !in(s[i], set))
-			cnt++;
+		if ((i == 0 || in(str[i - 1], charset)) && !in(str[i], charset))
+			count++;
 		i++;
 	}
-	return (cnt);
+	return (count);
 }
 
-char **init_arr(char *s, char *set)
+char	**allocate_tab(char *str, char *charset)
 {
-	int wcount;
-	char **r;
-	int i;
+	int		words;
+	char	**tab;
+	int		i;
 
-	wcount = count_words(s, set);
-	r = malloc(sizeof(char *) * (wcount + 1));
+	words = count_words(str, charset);
+	tab = malloc(sizeof(char *) * (words + 1));
+	if (!tab)
+		return (NULL);
 	i = 0;
-	while (i < wcount + 1)
+	while (i < words + 1)
 	{
-		r[i] = NULL;
+		tab[i] = NULL;
 		i++;
 	}
-	return (r);
+	return (tab);
 }
 
-char *extract_word(char *s, int k, int i, char *set)
+char	*create_word(char *str, int start, int end, char *charset)
 {
-	char *h;
-	char *p;
-	int j;
+	char	*word;
+	char	*ptr;
+	int		i;
 
-	p = malloc(sizeof(char) * (i - k + 1));
-	h = p;
-	j = k;
-	while (j < i)
+	ptr = malloc(sizeof(char) * (end - start + 1));
+	if (!ptr)
+		return (NULL);
+	word = ptr;
+	i = start;
+	while (i < end)
 	{
-		if (!in(s[j], set))
+		if (!in(str[i], charset))
 		{
-			*p = s[j];
-			p++;
+			*ptr = str[i];
+			ptr++;
 		}
-		j++;
+		i++;
 	}
-	*p = '\0';
-	if (ft_strlen(h) == 0)
+	*ptr = '\0';
+	if (ft_strlen(word) == 0)
 	{
-		free(h);
+		free(word);
 		return (NULL);
 	}
-	return (h);
+	return (word);
 }
 
-char **ft_split(char *s, char *set)
+char	**ft_split(char *str, char *charset)
 {
-	char **t;
-	char **r;
-	int k;
-	int i;
-	char *h;
+	char	**result;
+	char	**cursor;
+	int		start;
+	int		i;
+	char	*word;
 
-	t = init_arr(s, set);
-	r = t;
-	k = 0;
+	result = allocate_tab(str, charset);
+	if (!result)
+		return (NULL);
+	cursor = result;
+	start = 0;
 	i = 0;
-	while (i < ft_strlen(s) + 1)
+	while (i < ft_strlen(str) + 1)
 	{
-		if (in(s[i], set) || (s[i] == '\0'))
+		if (in(str[i], charset) || str[i] == '\0')
 		{
-			h = extract_word(s, k, i, set);
-			if (h != NULL)
+			word = create_word(str, start, i, charset);
+			if (word)
 			{
-				*t = h;
-				t++;
+				*cursor = word;
+				cursor++;
 			}
-			k = i + 1;
+			start = i + 1;
 		}
 		i++;
 	}
-	return (r);
+	return (result);
 }
