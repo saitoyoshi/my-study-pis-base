@@ -38,8 +38,6 @@ int is_safe(int row, int col, int num) {
   return 1;
 }
 
-// 探索関数
-// ヒント: 引数で (row, col) を持ち、空欄なら数字を試す
 int solve_sudoku(int row, int col) {
   if (row == 9) {
     return 1;
