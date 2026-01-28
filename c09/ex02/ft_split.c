@@ -47,8 +47,8 @@ int get_words_count(char *str, char *charset)
 	cnt = 0;
 	while (str[i])
 	{
-		if ((i == 0 && !is_charset(str[0], charset)) ||
-			(!is_charset(str[i], charset) && is_charset(str[i - 1], charset)))
+		if ((i == 0 && !is_charset(str[0], charset)) || (!is_charset(str[i],
+					charset) && is_charset(str[i - 1], charset)))
 		{
 			cnt++;
 		}
@@ -82,8 +82,6 @@ char **ft_split(char *str, char *charset)
 {
 	int i;
 	int j;
-	int wstart;
-	int wend;
 	char **r;
 	char **head;
 
@@ -94,15 +92,13 @@ char **ft_split(char *str, char *charset)
 		return NULL;
 	while (str[i])
 	{
-		if ((i == 0 && !is_charset(str[0], charset)) ||
-			(!is_charset(str[i], charset) && is_charset(str[i - 1], charset)))
+		if ((i == 0 && !is_charset(str[0], charset)) || (!is_charset
+				(str[i], charset) && is_charset(str[i - 1], charset)))
 		{
-			wstart = i;
 			j = i + 1;
 			while (str[j] && !is_charset(str[j], charset))
 				j++;
-			wend = j - 1;
-			*r = create_word(wstart, wend, str);
+			*r = create_word(i, j - 1, str);
 			r++;
 			i = j - 1;
 		}
