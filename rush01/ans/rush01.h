@@ -20,7 +20,7 @@
 void	ft_putchar(char c);
 void	ft_putstr(char *str);
 int		ft_strlen(char *str);
-void	ft_putnbr(int nb);
+
 void	print_grid(int grid[N][N]);
 
 /* check.c */
