@@ -30,7 +30,7 @@ int is_ok(char *s1, char *s2)
 		j = pos;
 		while (s2[j])
 		{
-			if (s1[i] == s2[j])
+			if (s1[i] == s2[j++])
 			{
 				pos = j + 1;
 				hit_flag = 1;
@@ -39,9 +39,7 @@ int is_ok(char *s1, char *s2)
 			j++;
 		}
 		if (hit_flag == 0)
-		{
 			return 0;
-		}
 		hit_flag = 0;
 		i++;
 	}
