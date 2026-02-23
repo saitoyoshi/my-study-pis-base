@@ -18,15 +18,7 @@
 **    BUFFER_SIZE という名前で定義してください。
 */
 #define BUFFER_SIZE 4096
-/*
-** 2. 構造体定義: t_tail_buffer
-**    リングバッファを管理するための構造体です。以下のメンバを持たせてください。
-**    - charポインタ型: バッファ本体を指すポインタ (名前例: data)
-**    - int型: バッファの最大サイズ、つまり -c で指定されたNバイト (名前例: size)
-**    - int型: 次に文字を書き込むバッファ内の場所（インデックス） (名前例: index)
-**    - int型: これまでにファイルを読み込んだ合計バイト数 (名前例: total_read)
-*/
-struct s_tail_buffer
+typedef struct s_tail_buffer
 {
   char *data;
   int size;
@@ -42,7 +34,7 @@ struct s_tail_buffer
 **    - int 無し、引数 (char *) で、標準出力に文字列長文だけ write する関数 (名前例: ft_putstr)
 */
 void ft_putstr(char *str);
-void ft_putendl(char *str);
+void ft_putendl_err(char *str);
 void ft_putstr_err(char *str);
 int ft_strlen(char *str);
 int ft_atoi_simple(char *str);
