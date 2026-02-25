@@ -57,7 +57,8 @@ int main(void)
 	printf("--- Test: ft_list_foreach_if ---\n");
 	printf("Target data_ref: 'Apple'\n");
 
-	ft_list_foreach_if(list, print_if_matched, "Apple", ft_strcmp_mock);
+	ft_list_foreach_if(list, print_if_matched, "Apple",
+					   (int (*)())(void *)ft_strcmp_mock);
 
 	// 期待される出力:
 	// MATCHED: Apple
